@@ -641,16 +641,13 @@
                     app.remote_username = result.username;
                     app.remote_password = "";
                 }
-                if (result.apikey_write != undefined) {
-                    app.remote_apikey = result.apikey_write;
-                }
                 if (result.upload_interval != undefined) {
                     app.upload_interval = 1*result.upload_interval;
                 }
                 if (result.upload_size != undefined) {
                     app.upload_size = 1*result.upload_size;
                 }
-                app.connected = !!result.apikey_write;
+                app.connected = !!result.connected;
 
                 syncList();
                 clearInterval(feed_list_refresh_interval);

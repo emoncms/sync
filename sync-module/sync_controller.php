@@ -76,7 +76,11 @@ function sync_controller()
     
     if ($route->action == "remote-load") {
         $route->format = "json";
-        return $sync->remote_load($session["userid"]);
+        $remote = $sync->remote_load($session["userid"]);
+        // Remote apikeys are not returned to the client
+        $remote->connected = $remote->apikey_write != "";
+        unset($remote->apikey_read, $remote->apikey_write);
+        return $remote;
     }
     
     if ($route->action == "feed-list") {

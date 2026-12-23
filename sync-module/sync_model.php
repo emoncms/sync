@@ -216,8 +216,6 @@ class Sync
             "userid"=>$userid, 
             "host"=>$host, 
             "username"=>$username, 
-            "apikey_read"=>$apikey_read, 
-            "apikey_write"=>$apikey_write, 
             'auth_with_apikey'=>$auth_with_apikey,
             'upload_interval'=>$upload_interval
         );
